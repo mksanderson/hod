@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Vision for Development at A&G</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Prevent scrollbars */
+            background: linear-gradient(-45deg, #111827, #1f2937, #374151, #4b5563);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #38bdf8, #34d399);
+            width: 0%;
+            transition: width 0.4s ease-out;
+            z-index: 50;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            opacity: 0;
+            transform: translateX(50px);
+            pointer-events: none;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        .slide.exiting {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .slide-content .animated-item {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .animated-item.delay-1 { animation-delay: 0.3s; }
+        .animated-item.delay-2 { animation-delay: 0.5s; }
+        .animated-item.delay-3 { animation-delay: 0.7s; }
+        .animated-item.delay-4 { animation-delay: 0.9s; }
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-button {
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .nav-button:hover:not(:disabled) {
+            transform: scale(1.1);
+            background-color: #3b82f6; /* A brighter blue on hover */
+        }
+        .nav-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="text-white flex items-center justify-center h-screen">
+    
+    <!-- Progress Bar -->
+    <div id="progress-bar"></div>
+
+    <!-- Main Container for Slides -->
+    <div id="presentation-container" class="relative w-full h-full">
+
+        <!-- Slide 1: Title -->
+        <section class="slide active flex flex-col items-center justify-center text-center p-8">
+            <div class="slide-content">
+                <h1 class="animated-item delay-1 text-5xl md:text-7xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-teal-300">My Vision for Development</h1>
+                <p class="animated-item delay-2 mt-4 text-2xl md:text-3xl text-gray-300">A Manifesto for the Head of Development Role at A&G</p>
+            </div>
+        </section>
+
+        <!-- Slide 2: The Core Mission -->
+        <section class="slide flex flex-col items-center justify-center p-8">
+            <div class="slide-content text-center max-w-4xl">
+                <h2 class="animated-item delay-1 text-xl font-bold text-blue-400 uppercase tracking-wider">Core Mission</h2>
+                <h3 class="animated-item delay-2 mt-2 text-4xl md:text-5xl font-extrabold">Bridging the Gap, Creating Clarity</h3>
+                <div class="mt-12 grid md:grid-cols-2 gap-12 text-left">
+                    <div class="card animated-item delay-3 bg-gray-800/50 p-6 rounded-lg border border-gray-700 backdrop-blur-sm">
+                        <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a3.002 3.002 0 013.39-2.142 3.002 3.002 0 013.39 2.142m0 0A3 3 0 0012 18c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3c0 .656-.126-1.283-.356-1.857zM12 6A3 3 0 1112 0a3 3 0 010 6z" /></svg>
+                            <h4 class="ml-4 text-2xl font-bold">Empower Development Managers</h4>
+                        </div>
+                        <p class="mt-4 text-gray-300">Shift DMs from oversight to true ownership. Grant autonomy and provide coaching to elevate their roles and impact.</p>
+                    </div>
+                    <div class="card animated-item delay-4 bg-gray-800/50 p-6 rounded-lg border border-gray-700 backdrop-blur-sm">
+                        <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M12 6V3m0 18v-3M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" /></svg>
+                            <h4 class="ml-4 text-2xl font-bold">Clarity Through AI</h4>
+                        </div>
+                        <p class="mt-4 text-gray-300">Leverage AI as an effectiveness multiplier for high-fidelity reporting and data-driven decisions, doing more with what we have.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: People & Culture -->
+        <section class="slide flex flex-col items-center justify-center p-8">
+            <div class="slide-content text-center max-w-4xl">
+                <h2 class="animated-item delay-1 text-xl font-bold text-blue-400 uppercase tracking-wider">People & Culture</h2>
+                <h3 class="animated-item delay-2 mt-2 text-4xl md:text-5xl font-extrabold">Leadership Through Amplification</h3>
+                <p class="animated-item delay-3 mt-6 text-xl text-gray-300 max-w-3xl mx-auto">My focus is on amplifying the impact of our leaders. The health and effectiveness of our DMs is my primary product.</p>
+                <div class="mt-12 flex flex-col md:flex-row gap-8">
+                    <div class="card animated-item delay-4 flex-1 text-left p-6 bg-gray-800/50 rounded-lg backdrop-blur-sm border border-gray-700">
+                        <h4 class="text-2xl font-bold text-teal-300">Trust & Ownership</h4>
+                        <p class="mt-2 text-gray-300">Build a culture on rapport and trust, where leaders feel supported to tackle challenges and work effectively within organisational constraints.</p>
+                    </div>
+                    <div class="card animated-item delay-4 flex-1 text-left p-6 bg-gray-800/50 rounded-lg backdrop-blur-sm border border-gray-700">
+                        <h4 class="text-2xl font-bold text-teal-300">Embrace "Good Failures"</h4>
+                        <p class="mt-2 text-gray-300">Foster psychological safety to take calculated risks. We will own the outcomes of ambitious experiments as a leadership team to encourage bold thinking.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Technology & Delivery -->
+        <section class="slide flex flex-col items-center justify-center p-8">
+            <div class="slide-content text-center max-w-4xl">
+                <h2 class="animated-item delay-1 text-xl font-bold text-blue-400 uppercase tracking-wider">Technology & Delivery</h2>
+                <h3 class="animated-item delay-2 mt-2 text-4xl md:text-5xl font-extrabold">Principled Pragmatism</h3>
+                <p class="animated-item delay-3 mt-6 text-xl text-gray-300 max-w-3xl mx-auto">Technical excellence must serve a clear commercial purpose. Our strategy will be grounded in solving foundational issues to unlock future growth.</p>
+                <div class="mt-12 grid md:grid-cols-2 gap-12 text-left">
+                    <div class="card animated-item delay-4 bg-gray-800/50 p-6 rounded-lg border border-gray-700 backdrop-blur-sm">
+                         <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
+                            <h4 class="ml-4 text-2xl font-bold">Fix Our Foundation</h4>
+                        </div>
+                        <p class="mt-4 text-gray-300">Prioritize modernizing our foundational data model. A sound data structure is the bedrock for our future ambitions in AI and analytics.</p>
+                    </div>
+                    <div class="card animated-item delay-4 bg-gray-800/50 p-6 rounded-lg border border-gray-700 backdrop-blur-sm">
+                        <div class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                            <h4 class="ml-4 text-2xl font-bold">Integrate Compliance</h4>
+                        </div>
+                        <p class="mt-4 text-gray-300">Treat compliance and risk not as a gate, but as an integrated part of our process. Make the safe path the easy path through automation and tooling.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: NEW - Alignment with Leadership Principles -->
+        <section class="slide flex flex-col items-center justify-center p-8">
+            <div class="slide-content text-center max-w-5xl">
+                <h2 class="animated-item delay-1 text-xl font-bold text-blue-400 uppercase tracking-wider">My Philosophy</h2>
+                <h3 class="animated-item delay-2 mt-2 text-4xl md:text-5xl font-extrabold">Grounded in Proven Methodologies</h3>
+                <div class="mt-12 grid md:grid-cols-3 gap-8 text-left">
+                    <div class="card animated-item delay-3 bg-gray-800/50 p-6 rounded-lg border border-gray-700 backdrop-blur-sm">
+                        <h4 class="text-2xl font-bold text-teal-300">Servant Leadership</h4>
+                        <p class="mt-3 text-gray-300">My primary role is to serve our leaders by removing obstacles and providing support. Their success is my primary metric, aligning with my goal to empower our DMs.</p>
+                    </div>
+                    <div class="card animated-item delay-4 bg-gray-800/50 p-6 rounded-lg border border-gray-700 backdrop-blur-sm">
+                        <h4 class="text-2xl font-bold text-teal-300">Radical Candor</h4>
+                        <p class="mt-3 text-gray-300">I will bridge the communication gap through conversations that are both empathetic and direct. This builds trust and ensures feedback is always aimed at growth.</p>
+                    </div>
+                    <div class="card animated-item delay-4 bg-gray-800/50 p-6 rounded-lg border border-gray-700 backdrop-blur-sm">
+                        <h4 class="text-2xl font-bold text-teal-300">Systems Thinking</h4>
+                        <p class="mt-3 text-gray-300">We will measure what matters. By tracking DORA metrics and fixing core issues like the data model, we improve the health of the entire system, not just one part.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Business Partnership -->
+        <section class="slide flex flex-col items-center justify-center p-8">
+            <div class="slide-content text-center max-w-4xl">
+                <h2 class="animated-item delay-1 text-xl font-bold text-blue-400 uppercase tracking-wider">Business Partnership</h2>
+                <h3 class="animated-item delay-2 mt-2 text-4xl md:text-5xl font-extrabold">From Order Takers to Strategic Partners</h3>
+                <p class="animated-item delay-3 mt-6 text-xl text-gray-300 max-w-3xl mx-auto">The development department must be a proactive partner that shapes business outcomes, not just a team that fulfils orders.</p>
+                <div class="card animated-item delay-4 mt-12 bg-gray-800/50 p-8 rounded-lg border border-gray-700 backdrop-blur-sm">
+                    <h4 class="text-3xl font-bold text-teal-300">Demand a Clear Mission</h4>
+                    <p class="mt-4 text-lg text-gray-300">I will advocate for a laser-focused strategic goal, like <span class="font-bold text-white">"Price Leadership."</span> A clear mission provides a powerful lens to accept, reject, and prioritize initiatives, aligning every team towards a single, unambiguous purpose.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Slide 7: Closing -->
+        <section class="slide flex flex-col items-center justify-center text-center p-8">
+            <div class="slide-content">
+                <h2 class="animated-item delay-1 text-6xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-teal-300">Thank You</h2>
+                <p class="animated-item delay-2 mt-4 text-3xl text-gray-300">Questions?</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="absolute bottom-0 left-0 right-0 p-8 flex justify-center items-center space-x-4">
+        <button id="prev-btn" class="nav-button bg-gray-700/50 text-white font-bold p-3 rounded-full shadow-lg backdrop-blur-sm" aria-label="Previous Slide">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+        </button>
+        <div id="slide-indicator" class="text-gray-400 text-sm font-medium">1 / 7</div>
+        <button id="next-btn" class="nav-button bg-gray-700/50 text-white font-bold p-3 rounded-full shadow-lg backdrop-blur-sm" aria-label="Next Slide">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DOM Element Selection ---
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const slideIndicator = document.getElementById('slide-indicator');
+            const progressBar = document.getElementById('progress-bar');
+            
+            // --- State Management ---
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            // --- Core Function: showSlide ---
+            function showSlide(newIndex, oldIndex) {
+                // Handle the exiting slide
+                if (oldIndex !== undefined) {
+                    slides[oldIndex].classList.add('exiting');
+                    // Remove the exiting class after the transition to clean up the DOM
+                    setTimeout(() => {
+                        slides[oldIndex].classList.remove('exiting', 'active');
+                    }, 500); // Match transition duration
+                }
+                
+                // Set the new slide as active
+                slides[newIndex].classList.add('active');
+
+                // Update UI elements
+                slideIndicator.textContent = `${newIndex + 1} / ${totalSlides}`;
+                progressBar.style.width = `${((newIndex + 1) / totalSlides) * 100}%`;
+
+                // --- Button State Logic ---
+                prevBtn.disabled = newIndex === 0;
+                nextBtn.disabled = newIndex === totalSlides - 1;
+            }
+
+            // --- Event Listeners ---
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < totalSlides - 1) {
+                    const oldSlide = currentSlide;
+                    currentSlide++;
+                    showSlide(currentSlide, oldSlide);
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    const oldSlide = currentSlide;
+                    currentSlide--;
+                    showSlide(currentSlide, oldSlide);
+                }
+            });
+
+            // --- Keyboard Navigation ---
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    nextBtn.click();
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    prevBtn.click();
+                }
+            });
+
+            // --- Initial Setup ---
+            showSlide(currentSlide);
+        });
+    </script>
+</body>
+</html>
